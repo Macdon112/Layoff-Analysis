@@ -6,9 +6,9 @@ I cleaned up a messy dataset of layoffs of companies to make it reliable for ana
 ### **Data cleaning steps:**  
 
 1. **Removing Duplicates**
-   Created a staging table (`layoffs_staging2`) to preserve raw data. (Made a backup of the raw data) 
+   Created staging tables (`layoffs_staging` and `layoffs_staging2`) to preserve raw data. (Made a backup of the raw data) 
    Spotted repeat entries (like two entries for "Casper") and deleted them.  
-        
+
 2. **Standardised messy details**  
    Fixed inconsistent categories  
    Merged *"cryptocurrency"* and *"crypto"* into one category: **"crypto"**.  
@@ -18,7 +18,7 @@ I cleaned up a messy dataset of layoffs of companies to make it reliable for ana
 3. **Handled missing data**  
    Replaced blank *industry* fields with `NULL` to avoid confusion.  
    Filled in missing industries using existing data (e.g., used "Airbnb’s" industry for its missing entries).  
-   Deleted 4 rows where layoff numbers were missing  
+   Deleted 361 rows where both the number and the percentage of layoffs were missing  
 
 4. **Fixed dates**  
    Turned text-based dates (like *"3/12/2022"*) into proper `DATE` format for smoother analysis.  
@@ -26,19 +26,20 @@ I cleaned up a messy dataset of layoffs of companies to make it reliable for ana
 ## **How to run this project**  
 
 1. **download the files**  
-   **Dataset**: (Data/layoffs.csv)   
-   **SQL scripts**: SQL-Scripts/Data_Cleaning.sql and Data_Exploration.sql.  
+   **Dataset**: layoffs.csv   
+   **SQL scripts**: SQL-Scripts/Data_Cleaning.sql and Data_Exploration.sql (written for MySQL).  
 
 2. **Run the SQL scripts** *(in this order)*  
-   **First**: `Data_Cleaning.sql` – cleaning the raw data.  
-   **Then**: `Data_Exploration.sql` – digs into trends (like "Which industries laid off the most?").  
+   **First**: `Data_Cleaning.sql` - cleaning the raw data.  
+   **Then**: `Data_Exploration.sql` - digs into trends (like "Which industries laid off the most?").  
 
 ## **What I discovered**   
 
-**12 duplicate rows** were removed (e.g., "Casper" was listed twice).  
+**5 duplicate rows** were removed (e.g., "Casper" was listed twice).  
 **"Crypto"** became the standard name for all crypto-related industries.  
-**4 incomplete rows** were removed – no half-baked data here  
+**361 incomplete rows** were removed, which left 1,995 of the 2,361 rows  
 
 ## Key Insights 
-**Biggest layoffs**: Amazon (18,000 employees in 2022).
-**Peak layoffs**: March 2022.
+**Biggest layoffs**: Amazon (18,150 employees across 2022 and early 2023).  
+**Peak layoffs**: January 2023 (84,714 employees).  
+**Period covered**: March 2020 to March 2023.
